@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>OPFERN-Sacrifice Must Be Made</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <audio src="assets/music.mp3" autoplay loop></audio>
+  <div class="overlay" id="hud"></div>
+  <div class="container">
+    <canvas id="game" width="900" height="540"></canvas>
+  </div>
+  <div id="menu" class="screen visible">
+    <div class="panel pixelpanel" style="min-width:520px">
+      <div class="menu-title">OPFERN</div>
+      <ul class="menu-list" id="menuList">
+        <li class="menu-item active" data-action="play"><span class="caret"></span> PLAY</li>
+        <li class="menu-item" data-action="how"><span class="caret"></span> HOW TO PLAY</li>
+        <li class="menu-item" data-action="exit"><span class="caret"></span> EXIT</li>
+      </ul>
+    </div>
+  </div>
+  <div id="howto" class="screen">
+    <div class="panel">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Reach the green door with at least 1 HP.</li>
+        <li>Move: A/D or ←/→</li>
+        <li>Jump: W or ↑</li>
+        <li>Sacrifice/Spawn platform: Space (costs 1 HP). Platforms last ~2.6s.</li>
+        <li>Restart: R</li>
+      </ul>
+      <div class="buttons">
+        <button id="btnBack">Back</button>
+      </div>
+    </div>
+  </div>
+  <div id="death" class="screen">
+    <div class="panel">
+      <img src="assets/skull.svg" alt="Skull" width="64" height="64" style="display:block;margin:0 auto 10px auto;">
+      <h2>Game Over</h2>
+      <p>Try again and manage your hearts wisely.</p>
+      <div class="buttons center">
+        <button id="btnRetry">Play Again</button>
+      </div>
+    </div>
+  </div>
+  <div id="levelComplete" class="screen">
+    <div class="panel pixelpanel" style="min-width:520px;text-align:center">
+      <div class="menu-title" style="font-size:36px">SACRIFICE PAID OFF!</div>
+      <div id="stars" style="display:flex;gap:8px;justify-content:center;margin:12px 0 6px 0"></div>
+      <p id="statsText" style="margin:6px 0 16px 0;color:#0b1b3a"></p>
+      <div class="buttons center">
+        <button id="btnNext">Continue</button>
+        <button id="btnExit">Exit</button>
+        <button id="btnMute" title="Mute/Unmute" style="margin-left:8px">🔊</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
